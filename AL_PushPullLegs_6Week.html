@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="AL PPL">
+<title>Alex Lueth – Push Pull Legs</title>
+<style>
+:root{--red:#e63946;--blue:#4361ee;--green:#2dc653;--bg:#040d1a;--card:#0a1628;--bd:#152238;--light:#e5e7eb;--dim:#8eaac8;--gray:#4a6080;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--bg);color:#fff;font-family:Georgia,serif;min-height:100vh;}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#060f22,#040d1a);border-bottom:2px solid rgba(230,57,70,.25);padding:18px 14px 12px;text-align:center;position:sticky;top:0;z-index:20;}
+.hdr-brand{font-size:9px;color:var(--red);letter-spacing:.2em;text-transform:uppercase;margin-bottom:2px;}
+.hdr-title{font-size:16px;font-weight:bold;margin-bottom:3px;}
+.hdr-sub{font-size:10px;color:var(--dim);margin-bottom:12px;}
+.tabs{display:flex;gap:6px;justify-content:center;}
+.tb{padding:7px 13px;border-radius:999px;font-size:12px;font-weight:bold;border:1.5px solid #152238;background:transparent;color:var(--gray);cursor:pointer;font-family:Georgia,serif;min-height:36px;}
+.tb.on{border-color:var(--red);background:rgba(230,57,70,.12);color:var(--red);}
+/* CONTENT */
+.pg{max-width:640px;margin:0 auto;padding:13px 12px;}
+.sec-lbl{font-size:9px;color:#2a4060;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px;}
+/* WEEK GRID */
+.wk-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:14px;}
+.wk{padding:10px 3px;border-radius:9px;text-align:center;border:1.5px solid #0f1e33;background:#070e1d;cursor:pointer;font-family:Georgia,serif;transition:all .15s;}
+.wk.on{border-color:var(--red);background:#1a0810;}
+.wk-n{font-size:16px;font-weight:bold;color:#2a4060;}
+.wk.on .wk-n{color:var(--red);}
+.wk-dots{display:flex;justify-content:center;gap:2px;margin-top:5px;}
+.wdot{width:4px;height:4px;border-radius:50%;background:#0f1e33;}
+.wdot.done{background:#2a4060;}
+.wk.on .wdot.done{background:var(--red);}
+/* WORKOUT SELECTOR */
+.wkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;}
+.wkt{padding:10px 6px;border-radius:10px;text-align:center;border:1.5px solid #0f1e33;background:#070e1d;cursor:pointer;font-family:Georgia,serif;transition:all .15s;}
+.wkt.on{background:#070e1d;}
+.wkt-num{font-size:10px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;}
+.wkt-name{font-size:12px;font-weight:bold;}
+.wkt-sub{font-size:9px;margin-top:2px;}
+.wkt-dot{width:5px;height:5px;border-radius:50%;margin:5px auto 0;background:#0f1e33;}
+.wkt-dot.done{background:var(--wc);}
+/* MOVEMENT PREP */
+.prep-toggle{width:100%;padding:10px 14px;border-radius:9px;background:#070e1d;border:1px solid #0f1e33;color:var(--dim);font-family:Georgia,serif;font-size:11px;cursor:pointer;text-align:left;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.prep-body{background:#070e1d;border-radius:9px;border:1px solid #0f1e33;margin-bottom:10px;overflow:hidden;}
+.prep-row{padding:9px 14px;border-bottom:1px solid #0f1e33;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.prep-row:last-child{border-bottom:none;}
+.prep-name{font-size:11px;color:var(--dim);flex:1;}
+.prep-chips{display:flex;gap:5px;flex-shrink:0;}
+.prep-chip{font-size:9px;padding:2px 6px;border-radius:4px;background:#0f1e33;color:#4a6080;}
+/* WORKOUT HEADER */
+.wkt-hdr{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.wh-left{}
+.wh-type{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;}
+.wh-title{font-size:15px;font-weight:bold;}
+.wh-sub{font-size:10px;color:var(--gray);margin-top:2px;}
+.wh-btns{display:flex;flex-direction:column;gap:4px;align-items:flex-end;}
+.tgl{padding:5px 9px;border-radius:5px;font-size:9px;font-weight:bold;cursor:pointer;font-family:Georgia,serif;min-height:30px;border:1px solid #152238;background:transparent;color:#2a4060;}
+.tgl.on{border-color:rgba(230,57,70,.4);background:rgba(230,57,70,.08);color:var(--red);}
+.tgl.prog.on{border-color:rgba(67,97,238,.4);background:rgba(67,97,238,.08);color:var(--blue);}
+/* EXERCISES */
+.ex-list{background:var(--card);border-radius:12px;border:1px solid var(--bd);margin-bottom:12px;overflow:hidden;}
+.ex{padding:13px 14px;border-bottom:1px solid var(--bd);}
+.ex:last-child{border-bottom:none;}
+.ex-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.ex-info{flex:1;padding-right:8px;}
+.ex-name{font-size:13px;font-weight:bold;color:var(--light);}
+.ex-rx{font-size:10px;margin-top:2px;}
+.ex-rest{font-size:9px;color:var(--gray);margin-top:2px;}
+.ex-badge{font-size:9px;border-radius:5px;padding:2px 7px;white-space:nowrap;flex-shrink:0;}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.sc{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.sr{font-size:9px;color:#2a4060;background:#070e1d;border-radius:3px;padding:1px 5px;border:1px solid #0f1e33;min-width:40px;text-align:center;}
+.si{width:52px;text-align:center;padding:8px 2px;background:#070e1d;border:1.5px solid #152238;border-radius:7px;color:#2a4060;font-family:Georgia,serif;font-size:15px;font-weight:bold;outline:none;-webkit-appearance:none;}
+.si:focus,.si.v{color:var(--light);}
+.rpi{width:52px;text-align:center;padding:6px 2px;background:#070e1d;border:1.5px solid #0f1e33;border-radius:7px;color:#2a4060;font-family:Georgia,serif;font-size:13px;font-weight:bold;outline:none;-webkit-appearance:none;border-style:dashed;}
+.rpi:focus,.rpi.v{color:var(--light);border-style:solid;}
+.sl{font-size:9px;color:#1a2e44;}
+/* PROGRESS */
+.prog-row{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.plbl{font-size:9px;color:#1a2e44;}
+.pc{font-size:9px;padding:2px 7px;border-radius:4px;background:#070e1d;border:1px solid #0f1e33;color:#2a4060;}
+/* NOTE + SAVE */
+.note{width:100%;min-height:52px;padding:10px 12px;background:#070e1d;border:1px solid #0f1e33;border-radius:10px;color:var(--light);font-family:Georgia,serif;font-size:13px;resize:vertical;outline:none;margin-bottom:10px;-webkit-appearance:none;}
+.save{width:100%;padding:15px;border-radius:12px;background:rgba(230,57,70,.08);border:1.5px solid var(--red);color:var(--red);font-family:Georgia,serif;font-size:14px;font-weight:bold;cursor:pointer;min-height:52px;transition:all .25s;}
+.save.ok{background:rgba(22,163,74,.12);border-color:#16a34a;color:#4ade80;}
+/* OVERVIEW */
+.ov-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+.ov-card{background:var(--card);border-radius:11px;border:1.5px solid #0f1e33;padding:12px 13px;cursor:pointer;text-align:left;font-family:Georgia,serif;width:100%;transition:all .15s;}
+.ov-card.on{border-color:var(--red);background:#0f0410;}
+.ov-top{display:flex;justify-content:space-between;margin-bottom:9px;align-items:center;}
+.ov-wnum{font-size:14px;font-weight:bold;color:var(--light);}
+.ov-card.on .ov-wnum{color:var(--red);}
+.ov-done{font-size:10px;}
+.ov-bars{display:flex;gap:3px;}
+.ob{flex:1;}
+.ob-fill{height:5px;border-radius:3px;background:#0f1e33;margin-bottom:3px;}
+.ob-d{font-size:7px;color:#1a2e44;text-align:center;}
+/* RULES */
+.r-card{background:var(--card);border-radius:12px;border:1px solid var(--bd);overflow:hidden;margin-bottom:14px;}
+.ri{padding:12px 14px;display:flex;gap:11px;align-items:flex-start;border-bottom:1px solid var(--bd);}
+.ri:last-child{border-bottom:none;}
+.rn{width:22px;height:22px;border-radius:50%;flex-shrink:0;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.25);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--red);font-weight:bold;}
+.rt{font-size:12px;color:var(--dim);line-height:1.6;}
+.info-box{background:rgba(255,255,255,.02);border-radius:10px;border:1px solid rgba(230,57,70,.1);padding:13px 14px;margin-bottom:12px;}
+.ib-title{font-size:10px;color:var(--red);margin-bottom:5px;}
+.ib-text{font-size:11px;color:#4a6080;line-height:1.7;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ── PROGRAM DATA ──────────────────────────────────────────
+const WKT=[
+ {num:1,type:'Push A',focus:'Chest, Shoulders & Triceps',color:'#e63946',
+  prep:[
+   {name:'Swimmers',sets:'1',reps:'Max',rest:'60s'},
+   {name:'Scapular Push-Ups',sets:'1–2',reps:'6–15',rest:'60s'},
+   {name:'Cable External Rotation',sets:'1–2',reps:'8–20',rest:'60s'},
+  ],
+  exercises:[
+   {id:'p1e1',name:'Barbell Bench Press',n:4,reps:'6–15',rest:'2–3 min'},
+   {id:'p1e2',name:'Seated Dumbbell Overhead Press',n:3,reps:'6–15',rest:'2–3 min'},
+   {id:'p1e3',name:'Machine Chest Fly (Pec Deck)',n:3,reps:'8–15',rest:'2–3 min'},
+   {id:'p1e4',name:'Machine Reverse Fly (Reverse Pec Deck)',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p1e5',name:'Cable Overhead Triceps Extension',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p1e6',name:'Cable Lateral Raise',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p1e7',name:'Cable Triceps Pushdown',n:3,reps:'8–15',rest:'1–2 min'},
+  ]},
+ {num:2,type:'Pull A',focus:'Back & Biceps',color:'#4361ee',
+  prep:[
+   {name:'Banded Dislocations (Front to Back)',sets:'1–2',reps:'5–15',rest:'30s'},
+   {name:'Scapular Pull-Ups',sets:'1–2',reps:'5–15',rest:'30s'},
+   {name:'Push-Up Position T-Spine Rotation',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Bent Over Dumbbell Y Raise',sets:'1–2',reps:'8–20',rest:'60s'},
+  ],
+  exercises:[
+   {id:'p2e1',name:'Pull-ups (Assisted or Weighted)',n:4,reps:'6–15',rest:'2–3 min'},
+   {id:'p2e2',name:'Unilateral Dumbbell Row',n:3,reps:'6–15',rest:'2–3 min'},
+   {id:'p2e3',name:'Dumbbell Farmers Carry',n:3,reps:'Max Effort',rest:'2–3 min'},
+   {id:'p2e4',name:'Wide Grip Seated Cable Row',n:3,reps:'8–15',rest:'2–3 min'},
+   {id:'p2e5',name:'Barbell Reverse Curl',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p2e6',name:'Alternating Dumbbell Curl',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p2e7',name:'Cable Core Rotation',n:3,reps:'6–15',rest:'1–2 min'},
+  ]},
+ {num:3,type:'Legs A',focus:'Quads, Hamstrings & Calves',color:'#2dc653',
+  prep:[
+   {name:'Hip Hinge',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Quad Pull & Reach',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Leg Cradle',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Lateral Lunge (dynamic)',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Hip Airplanes',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Inchworm',sets:'1–2',reps:'5–10',rest:'30s'},
+  ],
+  exercises:[
+   {id:'p3e1',name:'Barbell Back Squat',n:4,reps:'6–15',rest:'2–3 min'},
+   {id:'p3e2',name:'Dumbbell Romanian Deadlift (RDL)',n:3,reps:'6–15',rest:'2–3 min'},
+   {id:'p3e3',name:'Dumbbell Lunge',n:3,reps:'6–15',rest:'2–3 min'},
+   {id:'p3e4',name:'Seated Leg Curl',n:3,reps:'6–15',rest:'1–2 min'},
+   {id:'p3e5',name:'Feet Elevated Smith Machine Calf Raise',n:4,reps:'6–15',rest:'1–2 min'},
+   {id:'p3e6',name:'Machine Hip Abduction',n:3,reps:'6–15',rest:'1–2 min'},
+   {id:'p3e7',name:'Hanging Leg Raise',n:3,reps:'6–15',rest:'1–2 min'},
+  ]},
+ {num:4,type:'Push B',focus:'Chest, Shoulders & Triceps',color:'#e63946',
+  prep:[
+   {name:'Banded Dislocations (Front to Back)',sets:'1–2',reps:'8–20',rest:'30s'},
+   {name:'Banded Pull-Apart',sets:'1–2',reps:'8–20',rest:'30s'},
+   {name:'Cable Face Pull',sets:'1–2',reps:'8–20',rest:'60s'},
+  ],
+  exercises:[
+   {id:'p4e1',name:'Dumbbell Incline Bench Press',n:4,reps:'6–15',rest:'2–3 min'},
+   {id:'p4e2',name:'Lying Barbell Triceps Extensions (Skull Crushers)',n:3,reps:'8–15',rest:'2–3 min'},
+   {id:'p4e3',name:'Cable Chest Fly (High-to-Low)',n:3,reps:'8–15',rest:'2–3 min'},
+   {id:'p4e4',name:'Dumbbell Lateral Raise',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p4e5',name:'Dumbbell Reverse Fly',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p4e6',name:'Cable Triceps Kickback',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p4e7',name:'Cable Crunch',n:3,reps:'8–15',rest:'1–2 min'},
+  ]},
+ {num:5,type:'Pull B',focus:'Back & Biceps',color:'#4361ee',
+  prep:[
+   {name:'Quadruped T-Spine Rotation',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Prone W-Raise',sets:'1–2',reps:'5–10',rest:'30s'},
+  ],
+  exercises:[
+   {id:'p5e1',name:'Supinated Lat Pulldown',n:4,reps:'6–15',rest:'2–3 min'},
+   {id:'p5e2',name:'Barbell Bent Over Row',n:4,reps:'6–15',rest:'2–3 min'},
+   {id:'p5e3',name:'Straight Arm Cable Pulldown',n:4,reps:'8–15',rest:'1–2 min'},
+   {id:'p5e4',name:'Barbell Curl',n:4,reps:'8–15',rest:'1–2 min'},
+   {id:'p5e5',name:'Dumbbell Shrug',n:4,reps:'8–15',rest:'1–2 min'},
+   {id:'p5e6',name:'Dumbbell Concentration Curl',n:4,reps:'8–15',rest:'1–2 min'},
+   {id:'p5e7',name:'Dumbbell Side Bend',n:4,reps:'8–15',rest:'1–2 min'},
+  ]},
+ {num:6,type:'Legs B',focus:'Glutes, Hamstrings & Calves',color:'#2dc653',
+  prep:[
+   {name:'Forward/Backward Leg Swings',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Side to Side Leg Sweeps',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Ankle Rock-Backs',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:'Hip Flexor Raises',sets:'1–2',reps:'6–15',rest:'60s'},
+   {name:'Hip 90/90 (Shin Box Rotations)',sets:'1–2',reps:'5–10',rest:'30s'},
+   {name:"World's Greatest Stretch",sets:'1–2',reps:'5–10',rest:'30s'},
+  ],
+  exercises:[
+   {id:'p6e1',name:'Bulgarian Split Squat (Quad Bias)',n:3,reps:'6–15',rest:'2–3 min'},
+   {id:'p6e2',name:'Barbell Hip Thrust',n:3,reps:'6–15',rest:'2–3 min'},
+   {id:'p6e3',name:'Leg Extension',n:3,reps:'8–15',rest:'1–2 min'},
+   {id:'p6e4',name:'Lying Leg Curl',n:4,reps:'8–15',rest:'1–2 min'},
+   {id:'p6e5',name:'Feet Elevated Dumbbell Calf Raise',n:4,reps:'8–20',rest:'1–2 min'},
+   {id:'p6e6',name:'Machine Hip Adduction',n:3,reps:'8–15',rest:'1–2 min'},
+  ]},
+];
+
+const WEEKS=Array.from({length:6},(_,i)=>i+1);
+const RULES=[
+ 'Sleduj váhy a opakovania každý týždeň — bez záznamu niet progresu.',
+ 'Progresívne preťaženie: +3–5% týždenne — pridaj opakovania, váhu alebo zlepši techniku.',
+ 'Pred pracovnými sériami: 1–2 ľahké rozcvičovacie série (nie do zlyhania), 60 sek pauza pred prvou pracovnou sériou.',
+ 'Kardio: min. 150 min/týžd. strednej intenzity alebo 75 min/týžd. vysokej intenzity.',
+ 'Odpočinok: nastav si dni voľna podľa svojho rozvrhu — konzistencia a úsilie sú dôležitejšie ako presné poradie.',
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let S={tab:'log',week:1,wkt:1,prog:false,prep:false};
+let DB=JSON.parse(localStorage.getItem('al-ppl-v1')||'{}');
+
+const sk=(w,k)=>`w${w}_wk${k}`;
+const getSess=(w,k)=>DB[sk(w,k)]||{weights:{},reps:{},note:''};
+const getW=(w,k,id,si)=>((getSess(w,k).weights[id]||[])[si]||'');
+const getR=(w,k,id,si)=>((getSess(w,k).reps?.[id]||[])[si]||'');
+const curWkt=()=>WKT.find(w=>w.num===S.wkt)||WKT[0];
+
+function wktDone(wn,wk){
+ const s=DB[sk(wn,wk)];
+ return s&&Object.values(s.weights||{}).some(a=>a.some(v=>v&&v.trim()));
+}
+function weekDone(wn){return WKT.filter(w=>wktDone(wn,w.num)).length;}
+function exMaxPrev(exId,wktNum){
+ const res=[];
+ WEEKS.forEach(w=>{
+  const s=DB[sk(w,wktNum)];
+  const arr=(s?.weights?.[exId]||[]).filter(v=>v&&v.trim());
+  const nums=arr.map(Number).filter(n=>!isNaN(n)&&n>0);
+  if(nums.length) res.push({w,max:Math.max(...nums)});
+ });
+ return res;
+}
+
+// ── SYNC ─────────────────────────────────────────────────
+function syncInputs(){
+ const key=sk(S.week,S.wkt);
+ if(!DB[key]) DB[key]={weights:{},reps:{},note:''};
+ if(!DB[key].reps) DB[key].reps={};
+ document.querySelectorAll('.si').forEach(inp=>{
+  const {eid,si}=inp.dataset;
+  if(!DB[key].weights[eid]) DB[key].weights[eid]=[];
+  DB[key].weights[eid][+si]=inp.value;
+ });
+ document.querySelectorAll('.rpi').forEach(inp=>{
+  const {eid,si}=inp.dataset;
+  if(!DB[key].reps[eid]) DB[key].reps[eid]=[];
+  DB[key].reps[eid][+si]=inp.value;
+ });
+ const n=document.querySelector('.note');
+ if(n) DB[key].note=n.value;
+}
+function persist(){localStorage.setItem('al-ppl-v1',JSON.stringify(DB));}
+
+// ── RENDER ────────────────────────────────────────────────
+function r(){
+ document.getElementById('app').innerHTML=
+  renderHdr()+
+  (S.tab==='log'?renderLog():'')+
+  (S.tab==='ov'?renderOv():'')+
+  (S.tab==='rules'?renderRules():'');
+ colorize();
+}
+
+function renderHdr(){
+ return `<div class="hdr">
+  <div class="hdr-brand">Alex Lueth Coaching · @Alex_Lueth</div>
+  <div class="hdr-title">5–6/Week Push, Pull, Legs</div>
+  <div class="hdr-sub">6-týždňový program · Záznamy tréningov</div>
+  <div class="tabs">
+   <button class="tb${S.tab==='log'?' on':''}" onclick="nav('tab','log')">🏋️ Tréning</button>
+   <button class="tb${S.tab==='ov'?' on':''}" onclick="nav('tab','ov')">📊 Prehľad</button>
+   <button class="tb${S.tab==='rules'?' on':''}" onclick="nav('tab','rules')">📋 Info</button>
+  </div>
+ </div>`;
+}
+
+function renderLog(){
+ const wk=curWkt();
+
+ // week grid
+ let wg='<div class="wk-grid">';
+ WEEKS.forEach(w=>{
+  const done=weekDone(w);
+  wg+=`<button class="wk${S.week===w?' on':''}" onclick="nav('week',${w})">
+   <div class="wk-n">${w}</div>
+   <div class="wk-dots">${WKT.map(k=>`<div class="wdot${wktDone(w,k.num)?' done':''}"></div>`).join('')}</div>
+  </button>`;
+ });
+ wg+='</div>';
+
+ // workout selector
+ let ws='<div class="wkt-grid">';
+ WKT.forEach(k=>{
+  const done=wktDone(S.week,k.num);
+  const on=S.wkt===k.num;
+  ws+=`<button class="wkt${on?' on':''}" style="border-color:${on?k.color:'#0f1e33'};background:${on?k.color+'18':'#070e1d'}" onclick="nav('wkt',${k.num})">
+   <div class="wkt-num" style="color:${on?k.color:'#2a4060'}">W${k.num}</div>
+   <div class="wkt-name" style="color:${on?'#fff':'#2a4060'}">${k.type}</div>
+   <div class="wkt-dot${done?' done':''}" style="--wc:${k.color};background:${done?k.color:'#0f1e33'}"></div>
+  </button>`;
+ });
+ ws+='</div>';
+
+ // movement prep
+ const prepHtml=`
+  <button class="prep-toggle" onclick="tog('prep')">
+   <span>🔄 Movement Prep / Rozcvičenie (${wk.prep.length} cvikov)</span>
+   <span style="color:var(--red)">${S.prep?'▲':'▼'}</span>
+  </button>
+  ${S.prep?`<div class="prep-body">${wk.prep.map(p=>`
+   <div class="prep-row">
+    <div class="prep-name">${p.name}</div>
+    <div class="prep-chips">
+     <span class="prep-chip">${p.sets} sér.</span>
+     <span class="prep-chip">${p.reps} rep</span>
+     <span class="prep-chip">${p.rest}</span>
+    </div>
+   </div>`).join('')}</div>`:''}
+ `;
+
+ // exercises
+ let exs='<div class="ex-list">';
+ wk.exercises.forEach(ex=>{
+  const prog=S.prog?exMaxPrev(ex.id,S.wkt):[];
+  let sets='<div class="sets">';
+  for(let si=0;si<ex.n;si++){
+   const val=getW(S.week,S.wkt,ex.id,si);
+   const rval=getR(S.week,S.wkt,ex.id,si);
+   sets+=`<div class="sc">
+    <div class="sr">${ex.reps}</div>
+    <input class="si${val?' v':''}" type="text" inputmode="decimal" data-eid="${ex.id}" data-si="${si}" value="${val}" placeholder="kg" style="border-color:${val?wk.color:'#152238'}">
+    <input class="rpi${rval?' v':''}" type="text" inputmode="numeric" data-eid="${ex.id}" data-si="${si}" value="${rval}" placeholder="rep" style="border-color:${rval?wk.color+'99':'#0f1e33'}">
+    <div class="sl">S${si+1}</div>
+   </div>`;
+  }
+  sets+='</div>';
+  let progHtml='';
+  if(S.prog&&prog.length){
+   progHtml=`<div class="prog-row"><span class="plbl">Max kg:</span>${prog.map(p=>`<span class="pc${p.w===S.week?' cur':''}" style="${p.w===S.week?'color:'+wk.color+';border-color:'+wk.color+'33;background:'+wk.color+'18':''}">W${p.w}: ${p.max}kg</span>`).join('')}</div>`;
+  }
+  exs+=`<div class="ex">
+   <div class="ex-top">
+    <div class="ex-info">
+     <div class="ex-name">${ex.name}</div>
+     <div class="ex-rx" style="color:${wk.color}">${ex.n} série · ${ex.reps} opak.</div>
+     <div class="ex-rest">⏱ ${ex.rest} prestávka</div>
+    </div>
+    <div class="ex-badge" style="color:${wk.color};background:${wk.color}18;border:1px solid ${wk.color}33">${ex.n}×</div>
+   </div>
+   ${sets}${progHtml}
+  </div>`;
+ });
+ exs+='</div>';
+
+ const sess=getSess(S.week,S.wkt);
+ return `<div class="pg">
+  <div class="sec-lbl">Týždeň (6-týždňový program)</div>
+  ${wg}
+  <div class="sec-lbl">Tréning</div>
+  ${ws}
+  <div class="wkt-hdr" style="border:1px solid ${wk.color}44">
+   <div>
+    <div class="wh-type" style="color:${wk.color}">Týždeň ${S.week} · Workout ${S.wkt}</div>
+    <div class="wh-title">${wk.type} — ${wk.focus}</div>
+    <div class="wh-sub">${wk.exercises.length} cvikov</div>
+   </div>
+   <div class="wh-btns">
+    <button class="tgl prog${S.prog?' on':''}" onclick="tog('prog')">Progres ${S.prog?'✓':'○'}</button>
+   </div>
+  </div>
+  ${prepHtml}
+  ${exs}
+  <textarea class="note" placeholder="Poznámka k tréningu (energia, pocit, čo zmeniť...)...">${sess.note||''}</textarea>
+  <button class="save" id="savebtn" onclick="saveSession()">💾 Uložiť — Týždeň ${S.week} · Workout ${S.wkt} ${wk.type}</button>
+ </div>`;
+}
+
+function renderOv(){
+ let cards='<div class="ov-grid">';
+ WEEKS.forEach(w=>{
+  const done=weekDone(w);
+  const on=S.week===w;
+  cards+=`<button class="ov-card${on?' on':''}" onclick="navMulti('week',${w},'tab','log')">
+   <div class="ov-top">
+    <span class="ov-wnum">Týždeň ${w}</span>
+    <span class="ov-done" style="color:${done===6?'#2dc653':done>0?'#e63946':'#1a2e44'}">${done}/6</span>
+   </div>
+   <div class="ov-bars">${WKT.map(k=>{
+    const has=wktDone(w,k.num);
+    return `<div class="ob">
+     <div class="ob-fill" style="${has?'background:'+k.color:''}"></div>
+     <div class="ob-d" style="${has?'color:'+k.color:''}">W${k.num}</div>
+    </div>`;
+   }).join('')}</div>
+  </button>`;
+ });
+ cards+='</div>';
+
+ return `<div class="pg">
+  ${cards}
+  <div style="margin-top:14px;background:var(--card);border-radius:12px;border:1px solid var(--bd);padding:14px;">
+   <div class="sec-lbl" style="margin-bottom:10px">Cyklus tréningov</div>
+   ${WKT.map(k=>`<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+    <div style="width:28px;font-size:10px;font-weight:bold;color:${k.color};background:${k.color}18;border-radius:4px;padding:2px 4px;text-align:center;flex-shrink:0">W${k.num}</div>
+    <div style="font-size:12px;color:var(--dim)">${k.type} — ${k.focus}</div>
+   </div>`).join('')}
+  </div>
+ </div>`;
+}
+
+function renderRules(){
+ let rules='<div class="r-card">';
+ RULES.forEach((r,i)=>{
+  rules+=`<div class="ri"><div class="rn">${i+1}</div><div class="rt">${r}</div></div>`;
+ });
+ rules+='</div>';
+ return `<div class="pg">
+  <div class="sec-lbl">Pravidlá programu</div>${rules}
+  <div class="info-box">
+   <div class="ib-title">⚡ Ako používať program</div>
+   <div class="ib-text">Trénuj 5–6 dní/týždeň. Cycling: Push → Pull → Legs → Push → Pull → Legs. Každý workout zopakuješ 1× za týždeň. Program trvá 6 týždňov. Cieľ: každý týždeň buď viac opakovaní alebo vyššia váha ako predošlý týždeň na rovnakom cviku.</div>
+  </div>
+  <div class="info-box">
+   <div class="ib-title">🔄 Rozcvičenie pred každým tréningom</div>
+   <div class="ib-text">Voliteľne 5 min ľahké kardio. Potom 1–2 rozcvičovacie série pred prvým cvikom (nie do zlyhania, bez povinnej pauzy). 60 sek pauza pred prvou pracovnou sériou. Všetky série v záznamu sú pracovné série.</div>
+  </div>
+ </div>`;
+}
+
+// ── EVENTS ────────────────────────────────────────────────
+function nav(key,val){syncInputs();S[key]=typeof val==='string'?val:+val;r();}
+function navMulti(k1,v1,k2,v2){syncInputs();S[k1]=typeof v1==='string'?v1:+v1;S[k2]=v2;r();}
+function tog(key){S[key]=!S[key];r();}
+function saveSession(){
+ syncInputs();
+ const key=sk(S.week,S.wkt);
+ if(!DB[key]) DB[key]={weights:{},reps:{},note:''};
+ DB[key].savedAt=new Date().toISOString().slice(0,10);
+ persist();
+ const btn=document.getElementById('savebtn');
+ if(btn){btn.className='save ok';btn.textContent='✓ Uložené!';}
+ setTimeout(r,2000);
+}
+function colorize(){
+ const wk=curWkt();
+ document.querySelectorAll('.si').forEach(inp=>{
+  inp.addEventListener('input',function(){
+   this.style.borderColor=this.value?wk.color:'#152238';
+   this.classList.toggle('v',!!this.value);
+  });
+ });
+ document.querySelectorAll('.rpi').forEach(inp=>{
+  inp.addEventListener('input',function(){
+   this.style.borderColor=this.value?wk.color+'99':'#0f1e33';
+   this.classList.toggle('v',!!this.value);
+  });
+ });
+}
+
+r();
+</script>
+</body>
+</html>
